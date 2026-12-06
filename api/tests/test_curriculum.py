@@ -55,8 +55,13 @@ def test_curriculum_category_filter(client: TestClient) -> None:
     payload = response.json()
 
     assert response.status_code == 200
-    assert payload["total_subjects"] == 1
-    assert payload["subjects"][0]["slug"] == "public-global-health"
+    assert payload["total_subjects"] == 3
+    assert {subject["slug"] for subject in payload["subjects"]} == {
+        "public-global-health",
+        "environmental-occupational-health",
+        "health-systems-research",
+    }
+    assert payload["total_domains"] == 6
 
 
 def test_curriculum_rejects_oversized_search(client: TestClient) -> None:
