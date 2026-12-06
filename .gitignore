@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local application data and containers
+ai_tena.db
+*.db-shm
+*.db-wal
+postgres_data/
+
+# Frontend
+web/node_modules/
+web/dist/
+web/coverage/
